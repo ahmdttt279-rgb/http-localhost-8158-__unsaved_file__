@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Welcome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 40px 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h2, h1 {
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+      margin-top: 15px;
+      opacity: 0.8;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2fa3d9;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* صفحة الترحيب مخفية في البداية */
+    #welcome {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      h2, h1 { font-size: 24px; }
+      input, button { font-size: 14px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- صندوق تسجيل الدخول -->
+  <div class="box" id="loginBox">
+    <h2>تسجيل الدخول</h2>
+    <form id="loginForm">
+      <label for="username">اسم المستخدم</label>
+      <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+
+      <label for="password">كلمة المرور</label>
+      <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+
+      <button type="submit">دخول</button>
+    </form>
+  </div>
+
+  <!-- صندوق الترحيب -->
+  <div class="box" id="welcome">
+    <h1>مرحبا بكم في عالم متخصص الذكاء الاصطناعي<br>أحمد الهمداني </h1>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const loginBox = document.getElementById('loginBox');
+    const welcomeBox = document.getElementById('welcome');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault(); // منع إعادة تحميل الصفحة
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if(username === 'admin' && password === 'admin'){
+        // البيانات صحيحة: إخفاء تسجيل الدخول وعرض الترحيب
+        loginBox.style.display = 'none';
+        welcomeBox.style.display = 'block';
+      } else {
+        alert('اسم المستخدم أو كلمة المرور غير صحيحة!');
+      }
+    });
+  </script>
+
+</body>
+</html>
